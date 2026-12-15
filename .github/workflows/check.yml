@@ -1,0 +1,39 @@
+name: Check skills
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Every skill has a valid SKILL.md
+        run: |
+          python - <<'PY'
+          import pathlib, re, sys, yaml
+          bad = 0
+          for d in sorted(pathlib.Path("skills").iterdir()):
+              if not d.is_dir():
+                  continue
+              f = d / "SKILL.md"
+              if not f.exists():
+                  print(f"{d}: no SKILL.md"); bad += 1; continue
+              m = re.match(r"^---\r?\n(.*?)\r?\n---", f.read_text(encoding="utf-8"), re.S)
+              meta = yaml.safe_load(m.group(1)) if m else None
+              if not isinstance(meta, dict):
+                  print(f"{f}: no frontmatter"); bad += 1; continue
+              if meta.get("name") != d.name:
+                  print(f"{f}: name must be {d.name!r}"); bad += 1
+              if not meta.get("description"):
+                  print(f"{f}: needs a description"); bad += 1
+          sys.exit(bad)
+          PY
+      - name: Every script compiles
+        run: python -m compileall -q skills

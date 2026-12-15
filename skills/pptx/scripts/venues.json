@@ -1,0 +1,73 @@
+{
+  "checked": "2026-11-20",
+  "note": "Organisers' own pages, read 2026-11-20. Rules change each meeting: tell the user to check their own acceptance email and the meeting's current presenter page. Venues' logos are theirs: never put one on a slide; use the venue's own template file when the user has it (TEMPLATE =).",
+  "venues": {
+    "agu": {
+      "name": "AGU Fall Meeting", "minutes": 12, "slot": "set per session (Q&A and changeover included; 15 min was the long-standing default) — check the online program",
+      "aspect": "16:9", "resolution": "1920×1080", "min_pt": 28, "min_pt_note": "AGU's presentation guide asks 28 pt bold sans-serif",
+      "required": [], "forbid": [],
+      "files": "PowerPoint (2021/365) or PDF; Keynote not supported; Windows room PCs; videos .wmv/.mp4 embedded; no internet; upload by the deadline, check in at the Speaker Ready Room 24 h before; no personal laptops",
+      "template": "optional AGU branded slide template (from AGU's presenter page)",
+      "sources": ["https://agu.projectionnet.com/agu2025Help/Docs/AGU25In-personPresentationGuidelines.pdf", "https://www.agu.org/-/media/Files/Fall-Meeting/Preparing-Presentation-Guidelines.pdf"]
+    },
+    "acs": {
+      "name": "ACS national meeting (Fall/Spring)", "minutes": 20, "slot": "set by each technical division (e.g. COMP 25 + 5 min, POLY 20–30 min) — check the division's presenter page",
+      "aspect": "16:9", "min_pt": 24, "min_pt_note": "ACS states no minimum; 24 pt is the common floor",
+      "required": [], "forbid": [],
+      "files": "live talks only (no pre-recordings); bring an HDMI adapter for a Mac; test in the Speaker Ready Room",
+      "template": "optional ACS PowerPoint template (ACS Image Resources page)",
+      "sources": ["https://acs.digitellinc.com/live/36/page/1290", "https://www.acs-comp.org/meetings/presenter-information"]
+    },
+    "ieee": {
+      "name": "IEEE conference", "minutes": 9, "slot": "set by each conference — e.g. ICRA 2026: 7 min talk + 3 Q&A, hard cutoff; IEEE VIS: full paper 9 + 3, short paper 7 + 2",
+      "aspect": "16:9", "min_pt": 24, "min_pt_note": "no IEEE-wide minimum; VIS asks large fonts and high contrast",
+      "required": [], "forbid": ["IEEE master logo (needs IEEE's written permission)"],
+      "files": "usually your own laptop over HDMI, or a USB stick; ICRA's optional slide PDF upload is A4, ≤ 10 MB",
+      "template": "per conference (VIS and ICRA link one); IEEE's own templates are for IEEE units",
+      "sources": ["https://2026.ieee-icra.org/contribute/paper-presentation-instructions/", "https://aa.ieeevis.org/year/2025/info/presenter-information/talk-guide"]
+    },
+    "aps": {
+      "name": "APS March Meeting / Global Physics Summit", "minutes": 10, "slot": "contributed 10 + 2 min; invited longer (see the program)",
+      "aspect": "16:9", "resolution": "1920×1080", "min_pt": 24, "min_pt_note": "APS: body ≥ 24 pt, chart axis labels ≥ 18 pt, sans-serif",
+      "required": [], "forbid": [],
+      "files": "dark text on a light background; lines ≥ 2 pt; never red/green alone",
+      "template": "none",
+      "sources": ["https://www.aps.org/meetings/policies/contributed.cfm", "https://APS.org/meetings/policies/oral.cfm"]
+    },
+    "sfn": {
+      "name": "SfN Neuroscience (nanosymposium)", "minutes": 10, "slot": "15 min: about 10 talk + 5 Q&A",
+      "aspect": "16:9", "resolution": "1920×1080", "min_pt": 24, "min_pt_note": "SfN states no minimum; Helvetica or Times New Roman",
+      "required": ["disclosure"], "required_note": "the FIRST slide (after the title) discloses financial conflicts of interest — including 'none'",
+      "forbid": ["the SfN logo on every slide"],
+      "files": "PowerPoint 2024 or PDF on a Windows-readable USB stick; movies embedded; test in the Speaker Ready Room 24 h before",
+      "template": "none (SfN supplies photo/recording-permission icons)",
+      "sources": ["https://www.sfn.org/meetings/neuroscience-2025/call-for-abstracts/presenter-resources/oral-presentations"]
+    },
+    "asco": {
+      "name": "ASCO Annual Meeting", "minutes": 12, "slot": "oral abstract 12 min, rapid oral 6 min; Q&A in a separate panel",
+      "aspect": "16:9", "min_pt": 24, "min_pt_note": "use ASCO's template sizes",
+      "required": [], "forbid": ["your own disclosure slide (ASCO shows it)", "patient identifiers", "a QR code without ASCO's disclaimer", "reused figures without copyright permission"],
+      "files": "PowerPoint only, uploaded in Speaker Center; no presenter view",
+      "template": "two official ASCO templates (dark, light), strongly encouraged",
+      "sources": ["https://www.asco.org/annual-meeting/abstracts-presentations/oral-presenter-guidelines"]
+    },
+    "egu": {
+      "name": "EGU General Assembly", "minutes": 8, "slot": "oral 10 min including changeover and discussion; PICO: 2-min, 2–3-slide summary then a touchscreen discussion",
+      "aspect": "16:9", "min_pt": 24, "min_pt_note": "EGU: ≥ 24 pt (PICO touchscreen part ≥ 16 pt)",
+      "required": ["image credits"], "required_note": "credit every image you did not make; UN naming on maps; colour-blind-safe palettes",
+      "forbid": [],
+      "files": "PDF, PPT(X), PPS(X), PNG or JPG ≤ 50 MB; MP4 ≤ 200 MB; upload ≥ 24 h before",
+      "template": "none (EGU logo under CC BY-ND, unaltered, from EGU's own files)",
+      "sources": ["https://www.egu26.eu/authors/presenters/oral_presenter_guidelines.html", "https://www.egu26.eu/authors/presenters/pico_presenter_guidelines.html"]
+    },
+    "chi": {
+      "name": "ACM CHI (paper talk)", "minutes": 10, "slot": "10 min talk + 2 min Q&A; the chair cuts off at 12",
+      "aspect": "16:9", "min_pt": 24, "min_pt_note": "CHI states no minimum; SIGCHI accessibility norms apply",
+      "required": ["alt text"], "required_note": "describe visuals as you speak (rooms are auto-captioned); figures need alt text",
+      "forbid": [],
+      "files": "your own laptop over HDMI; bring a USB backup; arrive 20 min early",
+      "template": "none",
+      "sources": ["https://chi2026.acm.org/?p=1996", "https://sigchi.org/resources/guides-for-authors/accessibility/"]
+    }
+  }
+}

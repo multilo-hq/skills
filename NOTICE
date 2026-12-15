@@ -1,0 +1,14 @@
+Multilo skills
+Copyright 2026 InTuto4u LLC
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository includes third-party material:
+
+- skills/docx, skills/pptx and skills/xlsx bundle the Office Open XML schemas
+  from ECMA-376, unchanged, under Ecma International's copyright notice. See
+  each skill's scripts/schemas/NOTICE.txt.
+- skills/pptx bundles icons from Lucide (ISC License). See
+  skills/pptx/scripts/icons/LICENSE-lucide.txt.
+- skills/skill-creator is adapted from Anthropic's skill-creator skill,
+  licensed under the Apache License, Version 2.0.
