@@ -40,6 +40,7 @@ Each skill follows the [Agent Skills](https://agentskills.io/) format: a `SKILL.
 | [agent-customization](skills/agent-customization) | Changes how Multilo's AI behaves in a project: rules, skills, agents, hooks |
 | [create-agent](skills/create-agent) | Creates a custom agent |
 | [create-instructions](skills/create-instructions) | Adds a rule the AI always follows in a project |
+| [loop](skills/loop) | Repeats a task in a chat, on a fixed timer or at the agent's own pace |
 | [skill-creator](skills/skill-creator) | Creates, improves and tests skills |
 | [import-memory](skills/import-memory) | Brings what another AI assistant knows about you into Multilo |
 | [multilo-help](skills/multilo-help) | Answers questions about Multilo itself |
