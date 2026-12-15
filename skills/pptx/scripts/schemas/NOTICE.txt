@@ -1,0 +1,104 @@
+Schemas bundled with Multilo's Office skills
+============================================
+
+ecma-376/transitional/*.xsd
+  ECMA-376 5th edition, Part 4 "Transitional Migration Features" (October 2016),
+  OfficeOpenXML-XMLSchema-Transitional.zip — the same schemas as ISO/IEC 29500-4.
+  Source: https://ecma-international.org/publications-and-standards/standards/ecma-376/
+  (ECMA-376-4_5th_edition_december_2016.zip). Files unchanged.
+
+ecma-376/strict/*.xsd
+  ECMA-376 5th edition, Part 1 "Fundamentals and Markup Language Reference"
+  (December 2016), OfficeOpenXML-XMLSchema-Strict.zip.
+  Source: as above (ECMA-376-1_5th_edition_december_2016.zip). Files unchanged.
+  Note: wml.xsd declares default="off" on three ST_OnOff attributes although
+  Strict defines ST_OnOff as xsd:boolean, so it cannot be loaded as published.
+  check_office.py substitutes "false" in memory while loading; the file on
+  disk is Ecma's, unmodified.
+
+ecma-376/opc/*.xsd
+  ECMA-376 5th edition, Part 2 "Open Packaging Conventions" (December 2021),
+  OpenPackagingConventions-XMLSchema.zip.
+  Source: as above (ECMA-376-2_5th_edition_december_2021.zip). Files unchanged.
+
+All three are distributed under Ecma International's default copyright notice
+(Ecma text copyright policy), reproduced in full as that licence requires:
+
+COPYRIGHT NOTICE
+© Ecma International
+By obtaining and/or copying this work, you (the licensee) agree that you have read, understood, and will comply
+with the following terms and conditions.
+This document may be copied, published and distributed to others, and certain derivative works of it may be
+prepared, copied, published, and distributed, in whole or in part, provided that the above copyright notice and
+this Copyright License and Disclaimer are included on all such copies and derivative works. The only derivative
+works that are permissible under this Copyright License and Disclaimer are:
+(i) works which incorporate all or portion of this document for the purpose of providing commentary or
+explanation (such as an annotated version of the document),
+(ii) works which incorporate all or portion of this document for the purpose of incorporating features that
+provide accessibility,
+(iii) translations of this document into languages other than English and into different formats and
+(iv) works by making use of this specification in standard conformant products by implementing (e.g. by
+copy and paste wholly or partly) the functionality therein.
+However, the content of this document itself may not be modified in any way, including by removing the
+copyright notice or references to Ecma International, except as required to translate it into languages other
+than English or into a different format.
+The official version of an Ecma International document is the English language version on the Ecma
+International website. In the event of discrepancies between a translated version and the official version, the
+official version shall govern.
+The limited permissions granted above are perpetual and will not be revoked by Ecma International or its
+successors or assigns.
+This document and the information contained herein is provided on an “AS IS” basis and ECMA
+INTERNATIONAL DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE
+ANY OWNERSHIP RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR
+A PARTICULAR PURPOSE.
+
+w3c/xml.xsd
+  The XML namespace schema, https://www.w3.org/2001/xml.xsd — © World Wide Web
+  Consortium, distributed under the W3C Software and Document License
+  (https://www.w3.org/copyright/software-license/). File unchanged.
+
+dublin-core/dc.xsd, dublin-core/dcterms.xsd, dublin-core/dcmitype.xsd
+  Dublin Core XML schemas, 2003-04-02 versions, from
+  http://dublincore.org/schemas/xmls/qdc/2003/04/02/ (the locations the ECMA
+  Open Packaging Conventions core-properties schema imports). Files unchanged.
+  Portions of this software use XML schemas Copyright © 2003 Dublin Core™
+  Metadata Initiative (DCMI), https://www.dublincore.org/. These are licensed
+  under the Creative Commons Attribution 4.0 International License,
+  https://creativecommons.org/licenses/by/4.0/. The canonical versions are on
+  the DCMI website.
+
+microsoft/<spec>/*.xsd
+  Office's extension schemas, from Appendix A "Full XML Schemas" of Microsoft's
+  Open Specifications, as published on learn.microsoft.com (fetched
+  2026-10-01/02), one file per section, named after its target namespace:
+    ms-docx/      [MS-DOCX] Word Extensions to the Office Open XML (.docx)
+                  File Format, revision 23.0, sections 5.1–5.10 (10 schemas)
+    ms-xlsx/      [MS-XLSX] Excel (.xlsx) Extensions to the Office Open XML
+                  SpreadsheetML File Format, sections 5.1–5.45 (45 schemas)
+    ms-pptx/      [MS-PPTX] PowerPoint (.pptx) Extensions to the Office Open
+                  XML File Format, sections 5.1–5.20 (20 schemas)
+    ms-odrawxml/  [MS-ODRAWXML] Office Drawing Extensions to Office Open XML
+                  Structure, sections 5.1–5.42 (41 schemas; 5.9 is the same
+                  schema as [MS-XLSX] 5.8 and is kept once, in ms-xlsx/)
+  Sources: https://learn.microsoft.com/en-us/openspecs/office_standards/ms-docx/
+           https://learn.microsoft.com/en-us/openspecs/office_standards/ms-xlsx/
+           https://learn.microsoft.com/en-us/openspecs/office_standards/ms-pptx/
+           https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/
+  Taken from the published pages as written; only the page's non-breaking
+  indentation was turned into ordinary spaces and an XML declaration added.
+  check_office.py adapts them IN MEMORY while loading (files unchanged):
+  imports that name Microsoft's internal file names are pointed at the bundled
+  schema for their namespace; references to simple types ISO/IEC 29500 moved
+  from the WordprocessingML/SpreadsheetML/DrawingML namespaces to sharedTypes
+  are pointed there (and two renamed ones: a:ST_Percentage as a restriction
+  base -> a:ST_PercentageDecimal, a:ST_TextLanguageID -> sharedTypes ST_Lang);
+  missing imports are added; cx:autoUpdate is declared qualified, as Office
+  writes it and Microsoft's Open XML SDK declares it; and two vocabularies the
+  schemas reference without a published schema in that form (Word 2006's
+  wne:txbxContent; InkML under names the W3C schema does not define) get
+  placeholder declarations whose content is not checked.
+  Distributed under Microsoft's Intellectual Property Rights Notice for Open
+  Specifications Documentation, which says: "You can also distribute in your
+  implementation, with or without modification, any schemas, IDLs, or code
+  samples that are included in the documentation." © Microsoft Corporation.
