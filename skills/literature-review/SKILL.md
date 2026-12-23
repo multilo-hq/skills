@@ -1,6 +1,6 @@
 ---
 name: literature-review
-description: "Use when writing or revising a literature review, related-work section or survey ('write my literature review', 'synthesize these papers', 'state of the art on X'): scoping, appraisal and a themed, cited synthesis rather than paper-by-paper summaries. Not for project setup or one citation."
+description: "Use when writing or revising a literature review, related-work section or survey, or building or updating a literature review matrix from the user's papers ('write my literature review', 'synthesize these papers', 'update my literature review matrix', 'check my matrix against my articles', 'state of the art on X'): scoping, appraisal and a themed, cited synthesis rather than paper-by-paper summaries. Not for project setup or one citation."
 license: Apache-2.0
 allowed-tools: Read, Edit, librarySearch, citeSuggest, citeVerify, citeInsert, Agent
 metadata:
@@ -84,6 +84,10 @@ written into a file one section per step, against a word target checked with
 `scripts/wordcount.py`. **Read `references/whole-review.md` first.** Never paste
 a whole review into the chat.
 
+**The user's own matrix** (a table in their file, one row per paper): card the
+papers (see "The corpus" below), check each row against its card, add rows for
+papers it is missing, and edit their table in place.
+
 **A comparison table** of the papers (methods, data, findings, limitations), only
 when the user asks for one: card the papers, then
 `python scripts/corpus.py table --query "<topic>"`. It
@@ -134,7 +138,9 @@ with `Bash` from the project folder:
 2. For each, the `paper-reader` subagent reads the paper and returns its card:
    `Agent {subagent_type: "paper-reader", description: "Card for <file>",
    prompt: "<path of the file in library/>"}` — several in one turn, they run
-   in parallel. Save each JSON reply to a file and run
+   in parallel. Always `paper-reader` for this, never a general-purpose
+   `Agent`, named or by default: it is built for reading papers.
+   Save each JSON reply to a file and run
    `python scripts/corpus.py add-card "<file>" card.json`, which checks every
    quote against the paper and blanks any that is not verbatim.
 3. `python scripts/corpus.py overview` — years, study types, topics and methods

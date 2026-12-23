@@ -33,8 +33,11 @@ def pil():
         from PIL import Image, ImageDraw
         return Image, ImageDraw
     except ImportError:
-        for cmd in (["uv", "pip", "install", "--python", sys.executable, "pillow"],
-                    [sys.executable, "-m", "pip", "install", "pillow"]):
+        # By full path: Windows would run a project's own uv.exe first.
+        uv = next((os.path.join(d, f) for d in os.environ.get("PATH", "").split(os.pathsep) if os.path.isabs(d)
+                   for f in ("uv.exe", "uv") if os.path.isfile(os.path.join(d, f))), "uv-not-found")
+        for cmd in ([uv, "--no-config", "pip", "install", "--python", sys.executable, "pillow"],
+                    [sys.executable, "-I", "-m", "pip", "install", "pillow"]):
             try:
                 if subprocess.run(cmd, capture_output=True).returncode == 0:
                     break

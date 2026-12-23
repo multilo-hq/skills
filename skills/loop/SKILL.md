@@ -71,10 +71,18 @@ For example, `5m` is `*/5 * * * *`, `1h` is `0 * * * *` and `1d` is `0 0 * * *`.
 2. Confirm in a few lines:
    - what will run, its cron expression and how often that is in words;
    - that recurring jobs auto-expire after 30 days and only run while Multilo is open;
-   - that the user can stop it sooner by asking (with CronDelete), giving the job ID.
+   - that you'll end it yourself once there's nothing left for it to do, and that the user can stop it sooner by asking (with CronDelete), giving the job ID.
 
    If you didn't ask the scheduled-task question above, end with this line on its own, in italics: `_Runs in this chat while Multilo is open · For a schedule that keeps running, ask for a scheduled task_`. If you did ask, leave it out.
 3. **Run the task now.** Don't wait for the first tick. A slash command goes through the Skill tool; anything else, just do.
+4. **After each run, check whether there is still a reason to repeat.** A fixed timer keeps firing until something stops it, so stopping it is your job. The user asked for repeats, so doing the task once, however well, is never the reason to stop: "tell me how many lines log.txt has" every minute goes on after each count. End it only when:
+   - the task was waiting for something ("until", "when", "once it's done"), and that has happened;
+   - more runs can't get any further: what it checks is gone, or the same failure keeps coming back and waiting won't fix it;
+   - the user asks you to stop.
+
+   To end it, call CronDelete with the job ID, stop any Monitor you started for it, and tell the user the outcome: that the loop has stopped, and why. Don't ask first; they can start it again with /loop.
+
+   Keep it running when the task names nothing to wait for, when a run simply found nothing new, when it is a standing routine such as a reminder or a regular report, or when the user said how long to go on. The no-task default is a standing routine too: a quiet check, or a loop tasks file that isn't there this time, doesn't end it.
 
 ## Self-paced mode (rule 3, no interval)
 
@@ -100,6 +108,8 @@ You decide when the next run is due. It can be after some time has passed, or wh
    - the task is done;
    - more runs won't get any further;
    - the user asks you to stop.
+
+   Before that call, tell the user the outcome: that the loop has stopped, and why. A stopped loop has no later run to say it in.
 
    Ending is normal: the user can start again any time with /loop.
 

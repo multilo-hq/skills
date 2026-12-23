@@ -58,5 +58,5 @@ the strongest.
   `librarySearch` / `citeSuggest`) so each citation resolves to a real Library
   source — no citation you can't back.
 - Group citations that support the same point; keep the citation style
-  consistent with the target venue (set in the project's output-style).
+  consistent with the target venue (set in the project's instructions).
 - Never pad the reference list with sources you didn't actually use in the text.
