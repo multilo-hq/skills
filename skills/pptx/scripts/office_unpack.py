@@ -44,10 +44,13 @@ def lxml():
         return etree
     except ImportError:
         import subprocess
-        for cmd in (["uv", "pip", "install", "--python", sys.executable, "lxml"],
-                    [sys.executable, "-m", "pip", "install", "lxml"],
-                    [sys.executable, "-m", "ensurepip"],
-                    [sys.executable, "-m", "pip", "install", "lxml"]):
+        # By full path: Windows would run a project's own uv.exe first.
+        uv = next((os.path.join(d, f) for d in os.environ.get("PATH", "").split(os.pathsep) if os.path.isabs(d)
+                   for f in ("uv.exe", "uv") if os.path.isfile(os.path.join(d, f))), "uv-not-found")
+        for cmd in ([uv, "--no-config", "pip", "install", "--python", sys.executable, "lxml"],
+                    [sys.executable, "-I", "-m", "pip", "install", "lxml"],
+                    [sys.executable, "-I", "-m", "ensurepip"],
+                    [sys.executable, "-I", "-m", "pip", "install", "lxml"]):
             try:
                 if subprocess.run(cmd, capture_output=True).returncode == 0:
                     break

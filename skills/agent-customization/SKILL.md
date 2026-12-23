@@ -29,14 +29,14 @@ Pick by how the behavior should apply, not by what's easiest to write.
 | Want… | Primitive | Lives in |
 |-------|-----------|----------|
 | A rule that applies to **all** AI work in this project (always-on) | **Project rules** | `.multilo/AGENTS.md` |
-| Teach the AI **how the user writes**, or non-negotiable **integrity** rules | **Research voice & integrity** | `.multilo/voice.md`, `.multilo/integrity.md`, `.multilo/output-style.md` |
+| Teach the AI **how the user writes**, a venue's conventions, or citation rules | **Project rules**, or the user's own instructions | `.multilo/AGENTS.md`, or `$MULTILO_CONFIG_DIR/AGENTS.md` for every project |
 | A reusable **procedure** the AI loads on demand for a specific kind of task | **Skill** | `.multilo/skills/<name>/SKILL.md` (project) or global |
 | A reusable **command** the user runs as `/<name>` | **Skill** with `disable-model-invocation: true` (a command is a skill the user runs by name) | `.multilo/skills/<name>/SKILL.md` |
 | A specialized **agent mode** with its own instructions / tool limits | **Custom Agent** | `.multilo/agents/<name>.md` (see `references/create-agent.md`) |
 | **Deterministically** run, block, or check something at a lifecycle event | **Hook** | `"hooks"` in `.multilo/settings.json` (team) or `.multilo/settings.local.json` (just you) |
 | Pull in **external sources/tools** (Zotero, arXiv, datasets, MCP servers) | **Connector** | Connectors panel |
 
-Rule of thumb: **guidance** that the model should weigh → rules/voice/skill.
+Rule of thumb: **guidance** that the model should weigh → rules/skill.
 **Enforcement** that must happen regardless of the model's judgment → hook.
 
 ## Scope: project vs global
@@ -45,8 +45,9 @@ Rule of thumb: **guidance** that the model should weigh → rules/voice/skill.
   the project; right for project-specific conventions and team sharing.
 - **All projects** (your default) → the same files under `$MULTILO_CONFIG_DIR`
   (the shell gives it): `skills/<name>/SKILL.md`, `agents/<name>.md`,
-  `voice.md`, `integrity.md`, `output-style.md`. Right for personal,
-  cross-project preferences; a project's own file wins over the global one.
+  `AGENTS.md`. Right for personal,
+  cross-project preferences. Both `AGENTS.md` files always apply; of two skills
+  or agents with one name, only one is used.
 
 Use the scope the user named ("in all my projects" → global); otherwise
 **project** — it's discoverable, versionable with the work, and easy to promote
@@ -71,10 +72,9 @@ and can block a tool call, add context, or keep the agent going ("run the tests
 before you stop") every time, regardless of what the model decides. "Always / never / before / after X happens"
 → hook. "When doing X, work like this" → skill.
 
-**Voice/Integrity vs Rules?** Author voice and integrity are first-class Research
-Config (injected into chat, the agent, subagents and inline suggestions,
-with integrity enforced even when blank). Use them for *how it sounds* and *what's
-allowed*. Use `AGENTS.md` for everything else project-wide.
+**How I write, or how to cite?** Those are rules too: a few lines in the same
+instructions (project or every project), not a file of their own. The built-in
+rule against invented citations always applies.
 
 ## Creating it
 
@@ -91,8 +91,7 @@ allowed*. Use `AGENTS.md` for everything else project-wide.
      `disable-model-invocation: true`, so it runs only when the user types
      `/<name>`. Existing `.multilo/prompts/<name>.prompt.md` files still run and
      can be edited; don't write new ones.
-   - Voice → the `voice` skill. Integrity / output-style → write the matching
-     `.multilo/*.md` (or **Settings → Research voice & integrity**).
+   - Voice → the `voice` skill, which saves it as the user's writing style.
    - Hook → add it under `"hooks"` in `.multilo/settings.json` or
      `.multilo/settings.local.json` (shape below), then ask the user to review it
      with `/hooks` — a project's hook does not run until they do.
@@ -176,8 +175,7 @@ the user expected it everywhere, it needs **global** scope.
 and built a *skill*, the model can still skip it. That behavior wants a **hook**.
 Re-route per the Decision Flow.
 
-**Rules aren't applying.** Project rules load from `.multilo/AGENTS.md`; voice /
-integrity from `.multilo/voice.md` / `.multilo/integrity.md`. Confirm the file
+**Rules aren't applying.** Project rules load from `.multilo/AGENTS.md`. Confirm the file
 exists at that exact path and the project is actually open/active.
 
 ## Pitfalls

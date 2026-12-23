@@ -1,6 +1,6 @@
 ---
 name: voice
-description: "Use when the user wants their writing voice captured or applied ('learn my writing style', 'make it sound like me', 'use my style in every project'): reads samples of their OWN writing and writes the voice profile Multilo loads into every draft."
+description: "Use when the user wants their writing style learned or applied ('learn my writing style', 'make it sound like me', 'set up my writing style', 'learn my voice'): reads samples of their OWN writing and saves the profile as their writing style, which Multilo writes in while Reference my writing style is on."
 license: Apache-2.0
 allowed-tools: Read, Write, Edit, Glob
 metadata:
@@ -12,10 +12,10 @@ metadata:
 
 # Author voice
 
-A voice is a file: Multilo loads `.multilo/voice.md` (this project) — or, when a
-project has none, the user's default `voice.md` in Multilo's settings folder —
-into every draft it writes. This skill writes that file from the user's own
-writing.
+The user's writing style is one file, `writing-style.md` in their Multilo
+settings folder. While **Settings → Personalization → Reference my writing style**
+is on, Multilo writes in it whenever it writes for them, in every project. This
+skill writes that file from the user's own writing.
 
 ## Procedure
 
@@ -34,24 +34,27 @@ writing.
 3. **Read** two or three passages yourself for what numbers miss: how they open
    a paragraph, how they introduce evidence, how they handle uncertainty, how
    formal the vocabulary is, what they never do.
-4. **Write the profile** (format below) with `Write`. Every bullet must be
+4. **Write the profile** (format below) with `Edit`, or `Write` when the file
+   does not exist yet. Every bullet must be
    specific to THIS author and backed by what you measured or read — "sentences
    of about 18 words, rarely over 35", not "clear and concise".
 5. **Say where it went and what it found**, in a few lines, and offer to adjust.
 
 ## Where to save it
 
-- **This project** (default): `.multilo/voice.md` in the project.
-- **Every project** (the user's default, when they ask for that):
-  `$MULTILO_CONFIG_DIR/voice.md` — the shell gives `MULTILO_CONFIG_DIR`. A
-  project's own `voice.md` wins over it.
-- Replacing an existing profile: `Read` it first and tell the user it will be
-  replaced, or merge what still holds.
+- `$MULTILO_CONFIG_DIR/writing-style.md` (the shell gives `MULTILO_CONFIG_DIR`).
+  `Read` it first. When a profile is already there, say it will be replaced, or
+  merge what still holds.
+- Only when the user asks for a style for ONE project: the project's
+  `.multilo/AGENTS.md`, in its `## Author voice` section (add one at the end;
+  leave every other instruction as it is).
+- If Reference my writing style is off, say so: the profile is kept, and used
+  once they turn it on.
 
-## The file
+## The profile
 
 ```markdown
-# Author voice
+## Author voice
 
 - **Tone:** …
 - **Point of view:** … ("we" for the research team; "I" never; impersonal in Methods)
@@ -61,7 +64,7 @@ writing.
 - **Do:** … (3–5 concrete habits)
 - **Don't:** … (3–5 things this author avoids)
 
-## Sample
+### Sample
 
 > One short representative paragraph, quoted VERBATIM from their writing.
 ```

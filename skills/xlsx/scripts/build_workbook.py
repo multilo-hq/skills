@@ -9,6 +9,7 @@
 # openpyxl comes with Multilo's Python; the import below installs it only if it
 # is missing (another environment, say).
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -18,8 +19,11 @@ try:
 except ImportError:
     # `uv pip install` into the interpreter that is running this script. Falls
     # back to pip so this template also works under a plain system Python.
-    for cmd in (["uv", "pip", "install", "--python", sys.executable, "openpyxl"],
-                [sys.executable, "-m", "pip", "install", "openpyxl"]):
+    # By full path: Windows would run a project's own uv.exe first.
+    uv = next((os.path.join(d, f) for d in os.environ.get("PATH", "").split(os.pathsep) if os.path.isabs(d)
+               for f in ("uv.exe", "uv") if os.path.isfile(os.path.join(d, f))), "uv-not-found")
+    for cmd in ([uv, "--no-config", "pip", "install", "--python", sys.executable, "openpyxl"],
+                [sys.executable, "-I", "-m", "pip", "install", "openpyxl"]):
         try:
             if subprocess.run(cmd, capture_output=True).returncode == 0:
                 break
